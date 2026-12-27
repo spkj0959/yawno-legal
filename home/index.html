@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yawno: the alarm that gets you out of bed</title>
+<meta name="description" content="Yawno is a mission alarm clock for Android. It keeps ringing until you finish push-ups, math, a Bible verse or a quiet prayer.">
+<meta name="theme-color" content="#f8ddca">
+<meta property="og:title" content="Yawno: the alarm that gets you out of bed">
+<meta property="og:description" content="It keeps ringing until you finish your mission.">
+<link rel="icon" href="img/icon.webp">
+<link rel="apple-touch-icon" href="img/icon-180.png">
+<link rel="preload" href="fonts/fraunces-600.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<!-- At launch: replace each <span class="btn soon">…</span> with
+     <a class="btn" href="https://play.google.com/store/apps/details?id=com.yawno.app">Get it on Google Play</a> -->
+
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="#top"><img src="img/icon.webp" alt="" width="34" height="34">Yawno</a>
+    <nav aria-label="Main">
+      <a href="#missions">Missions</a>
+      <a href="#how">How it works</a>
+      <a href="#price">Price</a>
+      <a href="#faq">Questions</a>
+      <a href="#bedtime">Bedtime</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="sun" aria-hidden="true"></div>
+  <svg class="hills" viewBox="0 0 1440 320" preserveAspectRatio="none" aria-hidden="true">
+    <path fill="#a9c0a2" d="M0 110C160 40 330 50 520 100s360 40 520-10 290-60 400-10v240H0z"/>
+    <path fill="#86a37f" d="M0 180c210-70 420-50 640-10s460 40 800-40v190H0z"/>
+    <path fill="#c3cfa6" d="M0 250c260-60 560-50 800-30s440 10 640-30v130H0z"/>
+  </svg>
+  <div class="wrap">
+    <div class="say">
+      <h1>Wake up,<br>then get up.</h1>
+      <p class="lead">Yawno keeps ringing until you finish a mission. By the time it’s quiet, you’re already awake.</p>
+      <div class="cta"><span class="btn soon">Coming soon to Google Play</span><a class="text" href="#how">See how it works</a></div>
+      <p class="small">For Android. The plain alarm is free, and there are no ads.</p>
+    </div>
+    <div class="stage">
+      <img class="bear" src="img/bear-clock.webp" width="700" height="933" alt="The Yawno bear holding up a ringing alarm clock">
+      <div class="phone"><img src="img/pushups.webp" width="640" height="1422" alt="The push-up mission: a man in a push-up facing the phone, lines over his body, and the count 3 of 10"></div>
+    </div>
+  </div>
+</section>
+
+<section class="missions" id="missions">
+  <div class="wrap">
+    <h2>Pick what wakes you.</h2>
+    <p class="lead">Choose one mission, or two in a row.</p>
+    <div class="duo">
+      <svg class="hills" viewBox="0 0 1440 320" preserveAspectRatio="none" aria-hidden="true"><path fill="#a9c0a2" d="M0 110C160 40 330 50 520 100s360 40 520-10 290-60 400-10v240H0z"/><path fill="#86a37f" d="M0 200c210-70 420-50 640-10s460 40 800-40v170H0z"/></svg>
+      <figure>
+        <div class="phone"><img src="img/memory.webp" width="640" height="1422" loading="lazy" alt="The memory mission: a house with five lit windows to remember"></div>
+        <figcaption><h3>Memory</h3><p>Look at the lit windows. Then tap them from memory.</p></figcaption>
+      </figure>
+      <figure class="main">
+        <div class="phone" id="phone">
+          <div class="screen task">
+            <div class="bar"><span>Math</span><span>6:30</span></div>
+            <p class="solve">Solve it</p>
+            <p class="sum">84 + 89</p>
+            <output class="answer" id="answer" aria-label="Your answer"></output>
+            <button class="check" id="check" type="button">Check</button>
+            <div class="pad" id="pad">
+              <button type="button">1</button><button type="button">2</button><button type="button">3</button>
+              <button type="button">4</button><button type="button">5</button><button type="button">6</button>
+              <button type="button">7</button><button type="button">8</button><button type="button">9</button>
+              <button type="button" class="zero">0</button>
+              <button type="button" class="del" aria-label="Delete"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M9 5h11a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H9l-6-7zM12 9.5l5 5M17 9.5l-5 5"/></svg></button>
+            </div>
+          </div>
+          <img class="screen done" src="img/today.webp" width="640" height="1378" loading="lazy" alt="Yawno’s Today page: Good morning, a cheering bear and the next alarm at 6:30 AM">
+        </div>
+        <figcaption><h3>Math</h3><p id="hint" aria-live="polite">Try it. The right answer stops the alarm.</p></figcaption>
+      </figure>
+      <figure class="scan">
+        <div class="phone"><img src="img/barcode.webp" width="640" height="1422" loading="lazy" alt="The barcode mission: the camera aims at the barcode on a toothpaste box by the sink"></div>
+        <figcaption><h3>Barcode</h3><p>Leave bed and scan your toothpaste to stop the alarm.</p></figcaption>
+      </figure>
+      <figure>
+        <div class="phone"><img src="img/verse.webp" width="640" height="1422" loading="lazy" alt="The Bible verse mission: fill in the missing words of Psalm 57:8"></div>
+        <figcaption><h3>Bible verse</h3><p>Fill in the missing words, one by one.</p></figcaption>
+      </figure>
+    </div>
+    <ul>
+      <li><img src="img/m-pushups.webp" alt=""><b>Push-ups</b>The front camera counts them live.</li>
+      <li><img src="img/m-math.webp" alt=""><b>Math</b>A few sums, as hard as you like.</li>
+      <li><img src="img/m-pray.webp" alt=""><b>Pray</b>The alarm goes quiet while you pray. For any faith.</li>
+      <li><img src="img/m-verse.webp" alt=""><b>Bible verse</b>Type it, fill in the words, or recall it.</li>
+      <li><img src="img/m-barcode.webp" alt=""><b>Barcode</b>Scan your toothpaste, away from the bed.</li>
+      <li><img src="img/m-memory.webp" alt=""><b>Memory</b>Remember which windows were lit.</li>
+      <li><img src="img/m-typing.webp" alt=""><b>Typing</b>Retype a short line.</li>
+      <li class="later"><img src="img/m-photo.webp" alt=""><b>Photo</b>Coming soon.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="how" id="how">
+  <div class="wrap">
+    <h2>One night, one morning.</h2>
+    <ol>
+      <li><img src="img/set.webp" width="900" height="570" loading="lazy" alt="At night the bear sets the alarm clock by the bed"><time>10:45 PM</time><h3>You set it</h3><p>Pick the time, the days and the mission.</p></li>
+      <li><img src="img/rings.webp" width="900" height="456" loading="lazy" alt="In the morning the bear sits up in bed, half asleep"><time>6:30 AM</time><h3>It rings</h3><p>Snooze gives you 5 minutes, then 3. Then it’s gone.</p></li>
+      <li><img src="img/up.webp" width="900" height="570" loading="lazy" alt="The bear stands next to the bed with a thumbs up"><time>6:34 AM</time><h3>You’re up</h3><p>Mission done, alarm off. It can ring once more 10 minutes later, to make sure.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="more">
+  <div class="wrap">
+    <h2>Your bear feels it too.</h2>
+    <p class="lead">He cheers in the morning and winds down at night. Sleep in, and it shows.</p>
+    <div class="bento">
+      <div class="tile mood">
+        <svg class="hills" viewBox="0 0 1440 320" preserveAspectRatio="none" aria-hidden="true"><path fill="#a9c0a2" d="M0 110C160 40 330 50 520 100s360 40 520-10 290-60 400-10v240H0z"/><path fill="#86a37f" d="M0 200c210-70 420-50 640-10s460 40 800-40v170H0z"/></svg>
+        <div class="phone"><img src="img/morning.webp" width="640" height="1422" loading="lazy" alt="Yawno in the morning: the bear cheers at sunrise above the 6:30 alarm"></div>
+        <div class="phone"><img src="img/evening.webp" width="640" height="1422" loading="lazy" alt="Yawno in the evening: dark colors, and the bear with a warm cup"></div>
+      </div>
+      <div class="tile streak">
+        <div><h3>Streaks you can see</h3><p>Every mission you finish keeps it going.</p></div>
+        <div class="week" aria-hidden="true"><i class="on">M</i><i class="on">T</i><i class="on">W</i><i class="on">T</i><i class="on">F</i><i>S</i><i>S</i></div>
+      </div>
+      <div class="tile call">
+        <div><h3>A wake-up call</h3><p>Yawno can ring you like a phone call and check you’re really up!</p></div>
+        <img src="img/call.webp" width="768" height="768" loading="lazy" alt="The bear listens to the sun through a tin can phone">
+      </div>
+      <div class="tile story">
+        <h3>Your week, as a story</h3>
+        <p>Once a week: your best day, your toughest, and one tip. Tap through it, then share it.</p>
+        <div class="reel" tabindex="0" role="group" aria-label="Pages of the weekly recap">
+          <div class="phone"><img src="img/recap-cover.webp" width="640" height="1422" loading="lazy" alt="First recap page: A strong week, 6 of 7 mornings up, with the bear on green hills"></div>
+          <div class="phone"><img src="img/recap-mornings.webp" width="640" height="1422" loading="lazy" alt="Second page: 6 of 7 mornings up on time, best run 5 days in a row"></div>
+          <div class="phone"><img src="img/recap-nights.webp" width="640" height="1422" loading="lazy" alt="A night page: 1 late night, YouTube opened after bedtime"></div>
+          <div class="phone"><img src="img/recap-tip.webp" width="640" height="1422" loading="lazy" alt="Best day Thursday, toughest day Tuesday, and one tip for next week"></div>
+        </div>
+      </div>
+      <div class="tile days">
+        <div><h3>Your week, day by day</h3><p>Tap any day to see his mood, when you got up, and what moved your energy up or down.</p></div>
+        <div class="phone"><img src="img/week.webp" width="640" height="1422" loading="lazy" alt="The Your bear page: the week, the bear’s mood and what changed his energy"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="price" id="price">
+  <div class="wrap">
+    <div>
+      <h2>Free to ring. Pro to get up.</h2>
+      <p class="lead">Try everything free for 3 days. No payment needed, and it ends by itself.</p>
+    </div>
+    <div>
+    <div class="plans">
+      <div>
+        <h3>Free</h3>
+        <p class="sumup">$0</p>
+        <ul><li>Alarms with repeat days</li><li>Your own sound</li><li>Snooze</li><li>A flashlight that blinks</li></ul>
+      </div>
+      <div class="pro">
+        <h3>Pro</h3>
+        <p class="sumup">$24.99 <small>a year</small></p>
+        <p class="alt">or $3.99 a month</p>
+        <ul><li>All missions</li><li>Wake-up check and wake-up call</li><li>Bedtime lock</li><li>Your bear, streaks and weekly recap</li></ul>
+      </div>
+    </div>
+    <p class="small">US prices. Google Play shows the price for your country before you buy. Plans renew until you cancel in Google Play.</p>
+    </div>
+  </div>
+</section>
+
+<section class="faq" id="faq">
+  <div class="wrap">
+    <h2>Good questions.</h2>
+    <div>
+      <details><summary>What if I can’t do the mission one morning?</summary><p>If you’re stuck for a minute, you can switch to another mission. With Pro you can also use a cheat credit to skip one.</p></details>
+      <details><summary>Does the camera record me?</summary><p>No. Push-ups, prayer and barcodes are checked live on your phone. The video is never saved or sent.</p></details>
+      <details><summary>Do I need an account?</summary><p>Not for the plain alarm. You sign in with Google when you want to buy Pro.</p></details>
+      <details><summary>Will it ring without internet?</summary><p>Yes. Your alarms are on your phone and are set again after a restart. No phone alarm is certain to ring, though, so set a second one for anything you can’t miss.</p></details>
+      <details><summary>Is there an iPhone version?</summary><p>Not now. Yawno is for phones with Android 9 or newer.</p></details>
+    </div>
+  </div>
+</section>
+</main>
+
+<section class="night" id="bedtime">
+  <div class="wrap">
+    <div class="say">
+      <h2>Then sleep on time.</h2>
+      <p class="lead">Pick the apps that keep you up. At bedtime Yawno covers them until your first alarm or 7 AM, whichever is earlier.</p>
+      <p class="small">Your calls and text messages stay open. The lock is optional.</p>
+      <span class="btn soon">Coming soon to Google Play</span>
+      <img src="img/sleep.webp" width="1080" height="1080" loading="lazy" alt="The bear asleep on a hill under the moon">
+    </div>
+    <div class="pair">
+      <figure>
+        <div class="phone"><img src="img/bed-apps.webp" width="640" height="1422" loading="lazy" alt="The Bedtime page: lock on, bedtime 10:30 PM, alarm 6:30 AM, and three blocked apps: Chrome, YouTube and YT Music"></div>
+        <figcaption>Pick the apps.</figcaption>
+      </figure>
+      <figure>
+        <div class="phone"><img src="img/bed-lock.webp" width="640" height="1422" loading="lazy" alt="The lock screen over YouTube: It’s bedtime. YouTube is resting until 6:30 AM"></div>
+        <figcaption>Then they rest.</figcaption>
+      </figure>
+    </div>
+  </div>
+  <footer>
+    <div class="wrap">
+      <span class="logo"><img src="img/icon.webp" alt="" width="28" height="28">Yawno</span>
+      <nav aria-label="Legal">
+        <a href="https://spkj0959.github.io/yawno-legal/">Privacy Policy</a>
+        <a href="https://spkj0959.github.io/yawno-legal/terms.html">Terms of Use</a>
+        <a href="https://spkj0959.github.io/yawno-legal/delete-account.html">Delete account</a>
+        <a href="mailto:spkj0959@gmail.com">Contact</a>
+      </nav>
+      <p>© 2026 SPK J</p>
+    </div>
+  </footer>
+</section>
+
+<script>
+// The math phone is a small working mission: 84 + 89.
+const $ = (id) => document.getElementById(id);
+const answer = $('answer'), hint = $('hint');
+$('pad').addEventListener('click', (e) => {
+  const key = e.target.closest('button');
+  if (!key) return;
+  answer.value = key.classList.contains('del') ? answer.value.slice(0, -1) : (answer.value + key.textContent).slice(0, 4);
+});
+$('check').addEventListener('click', () => {
+  if (!answer.value) return;
+  const right = answer.value === '173';
+  hint.textContent = right ? 'Quiet at last. Good morning!' : 'Not quite. Try again.';
+  if (right) $('phone').classList.add('solved'); else answer.value = '';
+});
+</script>
+</body>
+</html>
